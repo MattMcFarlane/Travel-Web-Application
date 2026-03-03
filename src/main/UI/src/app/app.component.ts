@@ -27,6 +27,8 @@ export class AppComponent implements OnInit{
   request!:ReserveRoomRequest;
   currentCheckInVal!:string;
   currentCheckOutVal!:string;
+  //welcome messages to display
+  messages: string[] = [];
 
     ngOnInit(){
       this.roomsearch= new FormGroup({
@@ -43,6 +45,11 @@ export class AppComponent implements OnInit{
     roomsearchValueChanges$.subscribe(x => {
       this.currentCheckInVal = x.checkin;
       this.currentCheckOutVal = x.checkout;
+    });
+
+    //load the data to the class property
+    this.getWelcome().subscribe((data)=> {
+      this.messages = data;
     });
   }
 
@@ -66,7 +73,6 @@ export class AppComponent implements OnInit{
 
      const options = {
       headers: new HttpHeaders().append('key', 'value'),
-
     }
 
       this.httpClient.post(this.postUrl, body, options)
@@ -78,11 +84,13 @@ export class AppComponent implements OnInit{
   }*/
 
     getAll(): Observable<any> {
-
-
        return this.httpClient.get(this.baseURL + '/room/reservation/v1?checkin='+ this.currentCheckInVal + '&checkout='+this.currentCheckOutVal, {responseType: 'json'});
     }
 
+    //function to get the welcome message
+    getWelcome(): Observable<any>{
+      return this.httpClient.get(this.baseURL + '/api/welcome/getWelcomeMessages');
+    }
   }
 
 
