@@ -26,11 +26,16 @@
 <main id="wrapper">
   <div class="scene" id="welcome">
     <article class="content">
-
-
-
       <div class="row">
-        <div class=""col-12>
+        <div class="col-12">
+          <h3 *ngIf="times">Join us for a live online presentaion at the following times:
+            <div *ngFor="let str of times"> {{str}}</div>
+          </h3>
+        </div>
+      </div>
+      <br>
+      <div class="row">
+        <div class="col-12">
           <div class="gallery">
             <img src="assets/images/intro_room.jpg" alt="Intro Gallery Room Sample Pictures">
             <img src="assets/images/intro_pool.jpg" alt="Intro Gallery Pool Sample Pictures">

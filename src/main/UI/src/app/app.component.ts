@@ -29,6 +29,8 @@ export class AppComponent implements OnInit{
   currentCheckOutVal!:string;
   //welcome messages to display
   messages: string[] = [];
+  //time messages to display
+  times: string[] = [];
 
     ngOnInit(){
       this.roomsearch= new FormGroup({
@@ -50,6 +52,11 @@ export class AppComponent implements OnInit{
     //load the data to the class property
     this.getWelcome().subscribe((data)=> {
       this.messages = data;
+    });
+
+    //load the time message dataa
+    this.getTimes().subscribe((data) => {
+      this.times = data;
     });
   }
 
@@ -90,6 +97,11 @@ export class AppComponent implements OnInit{
     //function to get the welcome message
     getWelcome(): Observable<any>{
       return this.httpClient.get(this.baseURL + '/api/welcome/getWelcomeMessages');
+    }
+
+    //function to get the welcome message
+    getTimes(): Observable<any>{
+      return this.httpClient.get(this.baseURL + '/api/time/getConvertedTimes');
     }
   }
 
