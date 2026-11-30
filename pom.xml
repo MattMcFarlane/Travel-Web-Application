@@ -9,11 +9,11 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>edu.wgu</groupId>
-	<artifactId>D387_sample_code</artifactId>
+	<artifactId>travel-web-application</artifactId>
 	<version>0.0.2-SNAPSHOT</version>
 	<packaging>jar</packaging>
-	<name>D387 sample code</name>
-	<description>D387 sample code</description>
+	<name>Travel Web Application</name>
+	<description>Travel Web Application</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>
